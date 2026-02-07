@@ -97,61 +97,113 @@ update_stats()
 root.mainloop()
 
 # =========================================================
-# 📊 REAL-TIME SYSTEM RESOURCE MONITOR — REVISION NOTES
-# =========================================================
+# 🧠 SYSTEM RESOURCE MONITOR (GUI + EMAIL ALERT)
+# ===================== REVISION NOTES =====================
 #
-# 🎯 PURPOSE:
-# - Monitor CPU, RAM, and Disk usage
-# - Display live stats in terminal
-# - Refresh every few seconds
+# 🎯 PROJECT PURPOSE
+# ---------------------------------------------------------
+# - Monitor CPU, RAM, Disk usage in real time
+# - Show live data in GUI window (Tkinter)
+# - Send EMAIL alert if CPU or RAM > threshold (80%)
+# - Auto refresh every few seconds
 #
 # ---------------------------------------------------------
 # 📦 MODULES USED
 # ---------------------------------------------------------
-# psutil → system resource information
-# time   → delay between updates
-# os     → clear terminal screen
+# psutil  → system resource information (CPU, RAM, Disk)
+# tkinter → GUI window
+# smtplib → send email using SMTP
+# email.message → create email content
 #
 # ---------------------------------------------------------
-# 🧠 MAIN FEATURES
+# ⚙ CONFIG VARIABLES
 # ---------------------------------------------------------
-# ✔ Live monitoring
-# ✔ Auto refresh
-# ✔ Terminal dashboard
-# ✔ Safe exit using Ctrl + C
+# CPU_LIMIT / RAM_LIMIT
+# → threshold for alert (e.g., 80%)
+#
+# EMAIL_SENDER
+# → Gmail ID sending alert
+#
+# EMAIL_PASSWORD
+# → Gmail APP PASSWORD (not normal password)
+#
+# EMAIL_RECEIVER
+# → Email address to receive alert
+#
+# REFRESH_TIME
+# → GUI refresh interval (milliseconds)
 #
 # ---------------------------------------------------------
-# 🖥 CLEAR SCREEN FUNCTION
+# 🚨 EMAIL ALERT LOGIC
 # ---------------------------------------------------------
-# os.system('cls')   → Windows
-# os.system('clear')→ Linux/Mac
+# send_email_alert(cpu, ram)
+# - Creates email message
+# - Connects to Gmail SMTP server
+# - Logs in using app password
+# - Sends alert email
+#
+# Uses flag:
+# alert_sent = False
+# → Prevents sending multiple emails repeatedly
+#
+# Email is sent ONLY ONCE
+# - When usage crosses limit
+# - Resets when usage becomes normal
 #
 # ---------------------------------------------------------
-# 📊 SYSTEM STATS
+# 📊 update_stats() FUNCTION
 # ---------------------------------------------------------
-# psutil.cpu_percent(interval=1)
-# psutil.virtual_memory()
-# psutil.disk_usage('/')
+# - Gets CPU usage using psutil.cpu_percent()
+# - Gets RAM usage using psutil.virtual_memory()
+# - Gets Disk usage using psutil.disk_usage('/')
+#
+# - Updates GUI labels with live data
+# - Changes text color:
+#     Green → Normal
+#     Red   → Above threshold
+#
+# - Triggers email alert if limits crossed
 #
 # ---------------------------------------------------------
-# 🔄 LOOP LOGIC
+# 🖥 GUI DESIGN (Tkinter)
 # ---------------------------------------------------------
-# while True:
-#   - Clear screen
-#   - Show stats
-#   - Sleep for 3 seconds
+# root = tk.Tk()
+# → Creates main application window
+#
+# Labels used:
+# - CPU usage label
+# - RAM usage label
+# - Disk usage label
+#
+# root.after()
+# → Calls update_stats() repeatedly (auto refresh)
+#
+# root.mainloop()
+# → Keeps GUI window running
 #
 # ---------------------------------------------------------
-# ⛔ EXIT HANDLING
+# 🛑 EXIT BEHAVIOR
 # ---------------------------------------------------------
-# KeyboardInterrupt (Ctrl + C)
+# - Closing GUI window stops program
+# - No crash or forced stop
 #
 # ---------------------------------------------------------
-# ✅ USE CASES
+# 🧠 IMPORTANT CONCEPTS LEARNED
 # ---------------------------------------------------------
-# - System health monitoring
-# - Server monitoring
-# - Learning OS-level Python
+# ✔ Real-time monitoring
+# ✔ GUI programming
+# ✔ Email automation
+# ✔ Threshold-based alerts
+# ✔ OS-level programming
 #
-# LEVEL: Intermediate Automation Project
+# ---------------------------------------------------------
+# ✅ REAL-WORLD USE CASES
+# ---------------------------------------------------------
+# - Laptop performance monitoring
+# - Server health alerts
+# - Background system automation
+# - DevOps basic monitoring tool
+#
+# LEVEL: INTERMEDIATE → ADVANCED PYTHON AUTOMATION
 # =========================================================
+
