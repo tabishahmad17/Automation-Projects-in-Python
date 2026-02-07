@@ -17,7 +17,7 @@ import os
 
 def batch_rename(folder, base_name, extension):
     files = [f for f in os.listdir(folder) if f.lower().endswith(extension.lower())]
-    files.sort() # this will not do much
+    files.sort() # this will not do much only if the files are named in a way that sorting them alphabetically makes sense, but it can help ensure a consistent order when renaming.
 
     if not files:
         print("NO files found in dir")
